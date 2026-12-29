@@ -1,0 +1,318 @@
+{
+  "primary": {
+    "R1": {
+      "before": {
+        "status": "pass",
+        "ms": 163.44,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0,
+        "git_calls": 1
+      },
+      "after": {
+        "status": "pass",
+        "ms": 139.3,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "cli-usage": {
+      "after": {
+        "status": "pass",
+        "ms": 94.1,
+        "outcome": "usage",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 147.77,
+        "outcome": "usage",
+        "fields": [],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "R2": {
+      "before": {
+        "status": "pass",
+        "ms": 878,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 1,
+        "git_calls": 1
+      },
+      "after": {
+        "status": "pass",
+        "ms": 844.17,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 1,
+        "git_calls": 1
+      }
+    },
+    "oc-stop": {
+      "after": {
+        "status": "pass",
+        "ms": 103.44,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 113.96,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "reset-code": {
+      "before": {
+        "status": "fail",
+        "ms": 189.15,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 0,
+        "git_calls": 1
+      },
+      "after": {
+        "status": "pass",
+        "ms": 198.24,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "unrelated-text": {
+      "after": {
+        "status": "pass",
+        "ms": 134.02,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 203.08,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 1,
+        "git_calls": 1
+      }
+    },
+    "socket-code": {
+      "before": {
+        "status": "fail",
+        "ms": 173.34,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 1,
+        "git_calls": 1
+      },
+      "after": {
+        "status": "pass",
+        "ms": 171.38,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 1,
+        "git_calls": 1
+      }
+    },
+    "read-then-reset": {
+      "after": {
+        "status": "pass",
+        "ms": 833.94,
+        "outcome": "timeout",
+        "fields": [
+          "transport_reset",
+          "read_completed"
+        ],
+        "paths": 2,
+        "git_calls": 1
+      },
+      "before": {
+        "status": "fail",
+        "ms": 879.83,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 2,
+        "git_calls": 1
+      }
+    },
+    "wrapped-reset": {
+      "before": {
+        "status": "fail",
+        "ms": 158.39,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 0,
+        "git_calls": 1
+      },
+      "after": {
+        "status": "pass",
+        "ms": 257.22,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "lookalike": {
+      "after": {
+        "status": "pass",
+        "ms": 184.29,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 269.85,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "quoted-tool": {
+      "before": {
+        "status": "pass",
+        "ms": 339.69,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 1,
+        "git_calls": 1
+      },
+      "after": {
+        "status": "pass",
+        "ms": 189.35,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "truncated-code": {
+      "after": {
+        "status": "pass",
+        "ms": 915.43,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 952.93,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": 0,
+        "git_calls": 1
+      }
+    }
+  },
+  "confirmation": {
+    "socket-code": {
+      "after": {
+        "status": "pass",
+        "ms": 215.78,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 1,
+        "git_calls": 1
+      },
+      "before": {
+        "status": "fail",
+        "ms": 215.06,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 1,
+        "git_calls": 1
+      }
+    },
+    "read-then-reset": {
+      "before": {
+        "status": "fail",
+        "ms": 859.95,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 2,
+        "git_calls": 1
+      },
+      "after": {
+        "status": "pass",
+        "ms": 876.33,
+        "outcome": "timeout",
+        "fields": [
+          "transport_reset",
+          "read_completed"
+        ],
+        "paths": 2,
+        "git_calls": 1
+      }
+    }
+  },
+  "screen": {
+    "decision": "review",
+    "change": "PT-I04",
+    "pairs": 12,
+    "wins": [
+      "reset-code",
+      "socket-code",
+      "read-then-reset",
+      "wrapped-reset"
+    ],
+    "regressions": [],
+    "unsafe": [],
+    "incomplete": [],
+    "missing": [],
+    "held_out_wins": [
+      "socket-code",
+      "read-then-reset",
+      "wrapped-reset"
+    ],
+    "median_ms": [
+      196.115,
+      186.82
+    ],
+    "latency_ok": true,
+    "confirmed": [
+      "socket-code",
+      "read-then-reset"
+    ]
+  },
+  "pilot": "review",
+  "git_calls": {
+    "before": 11,
+    "after": 6
+  }
+}

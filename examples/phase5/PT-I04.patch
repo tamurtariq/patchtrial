@@ -1,0 +1,36 @@
+--- a/native.py
++++ b/native.py
+@@ -3,6 +3,7 @@
+ from contextlib import suppress
+ import json
+ import os
++import re
+ from pathlib import Path
+ import shutil
+ import subprocess
+@@ -86,12 +87,23 @@
+     for line in (data or b"").splitlines():
+         try:
+             e = json.loads(line)
+-            if e.get("type") == "turn.failed" and "connection reset" in e["error"]["message"].lower():
+-                receipt["transport_reset"] = True
++            if e.get("type") in ("turn.failed", "error"):
++                error = e.get("error", e)
++                if isinstance(error, str):
++                    error = {"message": error}
++                message = error.get("message")
++                cause = error.get("cause")
++                codes = (error.get("code"), cause.get("code") if isinstance(cause, dict) else None)
++                if (any(isinstance(c, str) and c.upper() == "ECONNRESET" for c in codes)
++                        or isinstance(message, str) and re.search(
++                            r"\b(?:connection reset|ECONNRESET)\b", message, re.I)):
++                    receipt["transport_reset"] = True
+             if e.get("type") == "tool_use" and e["part"]["tool"] == "read" and e["part"]["state"]["status"] == "completed":
+                 receipt["read_completed"] = True
+         except (ValueError, KeyError, TypeError, AttributeError):
+             continue
++    if not (receipt.get("transport_reset") or receipt.get("read_completed")):
++        return
+     with suppress(OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+         receipt["changed_paths"] = len(git(root, "status", "--porcelain", "--ignored", "-uall").splitlines())
+ 

@@ -1,0 +1,26 @@
+name: Publish alpha to PyPI
+on: workflow_dispatch
+permissions: {}
+jobs:
+  publish:
+    if: github.repository == 'tamurtariq/patchtrial' && github.ref == 'refs/tags/v0.1.0a1'
+    environment: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch and verify the two approved release files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir dist
+          cd dist
+          gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            -p patchtrial-0.1.0a1-py3-none-any.whl -p patchtrial-0.1.0a1.tar.gz
+          sha256sum --check --strict <<'CHECKSUMS'
+          c054741baf0105d9750b6284cb9cf367a7e53b59416c681554966a7aec1c4ecd  patchtrial-0.1.0a1-py3-none-any.whl
+          e99b7509935d7ae7a90c4d906b63228d7e9acdb0267a7cc342bf9b001fa67677  patchtrial-0.1.0a1.tar.gz
+          CHECKSUMS
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

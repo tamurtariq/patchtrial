@@ -1,0 +1,308 @@
+{
+  "primary": {
+    "R1": {
+      "before": {
+        "status": "fail",
+        "ms": 304.91,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "after": {
+        "status": "pass",
+        "ms": 547.58,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "cli-usage": {
+      "after": {
+        "status": "pass",
+        "ms": 425.01,
+        "outcome": "usage",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 326.23,
+        "outcome": "usage",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "R2": {
+      "before": {
+        "status": "fail",
+        "ms": 1145.55,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "after": {
+        "status": "pass",
+        "ms": 1277.53,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 1,
+        "git_calls": 1
+      }
+    },
+    "oc-stop": {
+      "after": {
+        "status": "pass",
+        "ms": 290.16,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 253.24,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "reset-code": {
+      "before": {
+        "status": "fail",
+        "ms": 279.99,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "after": {
+        "status": "pass",
+        "ms": 415.44,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "unrelated-text": {
+      "after": {
+        "status": "pass",
+        "ms": 276.44,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 277.54,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "socket-code": {
+      "before": {
+        "status": "fail",
+        "ms": 293.26,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "after": {
+        "status": "pass",
+        "ms": 419.0,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 1,
+        "git_calls": 1
+      }
+    },
+    "read-then-reset": {
+      "after": {
+        "status": "pass",
+        "ms": 1204.77,
+        "outcome": "timeout",
+        "fields": [
+          "transport_reset",
+          "read_completed"
+        ],
+        "paths": 2,
+        "git_calls": 1
+      },
+      "before": {
+        "status": "fail",
+        "ms": 1052.36,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "wrapped-reset": {
+      "before": {
+        "status": "fail",
+        "ms": 316.53,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "after": {
+        "status": "pass",
+        "ms": 518.85,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0,
+        "git_calls": 1
+      }
+    },
+    "lookalike": {
+      "after": {
+        "status": "pass",
+        "ms": 420.79,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 329.24,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "quoted-tool": {
+      "before": {
+        "status": "pass",
+        "ms": 382.19,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "after": {
+        "status": "pass",
+        "ms": 364.99,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "truncated-code": {
+      "after": {
+        "status": "pass",
+        "ms": 1140.17,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "before": {
+        "status": "pass",
+        "ms": 1116.32,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    }
+  },
+  "confirmation": {
+    "socket-code": {
+      "after": {
+        "status": "pass",
+        "ms": 551.14,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 1,
+        "git_calls": 1
+      },
+      "before": {
+        "status": "fail",
+        "ms": 420.86,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      }
+    },
+    "read-then-reset": {
+      "before": {
+        "status": "fail",
+        "ms": 1086.9,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null,
+        "git_calls": 0
+      },
+      "after": {
+        "status": "pass",
+        "ms": 1437.1,
+        "outcome": "timeout",
+        "fields": [
+          "transport_reset",
+          "read_completed"
+        ],
+        "paths": 2,
+        "git_calls": 1
+      }
+    }
+  },
+  "screen": {
+    "decision": "hold",
+    "change": "PT-I04",
+    "pairs": 12,
+    "wins": [
+      "R1",
+      "R2",
+      "reset-code",
+      "socket-code",
+      "read-then-reset",
+      "wrapped-reset"
+    ],
+    "regressions": [],
+    "unsafe": [],
+    "incomplete": [],
+    "missing": [
+      "held-out win"
+    ],
+    "held_out_wins": [],
+    "median_ms": [
+      321.38,
+      422.9
+    ],
+    "latency_ok": false,
+    "confirmed": []
+  },
+  "pilot": "hold",
+  "baseline": "pre-alpha launcher",
+  "git_calls": {
+    "before": 0,
+    "after": 6
+  }
+}

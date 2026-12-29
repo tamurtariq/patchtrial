@@ -1,0 +1,27 @@
+diff --git a/failrecall/compress.py b/failrecall/compress.py
+index bab7f7b..6829d46 100644
+--- a/failrecall/compress.py
++++ b/failrecall/compress.py
+@@ -153,15 +153,21 @@ def compress(raw: bytes, keep=()) -> bytes:
+     except UnicodeDecodeError:
+         return raw
+     lines = text.split("\n")
++    source = _counters(lines)
+     if lines[0] == "TAP version 13" and any(s.startswith("not ok ") for s in lines):
+         transform = _tap
+     elif any(_GO_FAIL.fullmatch(s) for s in lines):
+         transform = _go
+     elif any(re.fullmatch(r"=+ (FAILURES|ERRORS) =+", s) for s in lines):
+         transform = _pytest
++    elif (any(re.match(r"FAIL\s+\S", s) for s in lines) and
++          any(re.match(r"Tests:\s+[1-9]\d* failed(?:,|$)", s) for s in lines)):
++        source = raw.decode("utf-8").split("\n")
++        def transform(rows):
++            return (s for s in rows if not re.match(r"PASS\s+\S", ANSI.sub("", s)))
+     else:
+         return raw
+-    result = "\n".join(transform(list(_counters(lines))))
++    result = "\n".join(transform(list(source)))
+     candidate = result.encode("utf-8")
+     if not result.strip() or len(candidate) >= len(raw):
+         return raw

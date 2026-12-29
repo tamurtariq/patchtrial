@@ -1,0 +1,18 @@
+{
+  "schema": "patchtrial/1",
+  "change": "Use the current worktree's owned port",
+  "pairs": [
+    {
+      "case": "blue",
+      "split": "known",
+      "before": "pass",
+      "after": "pass"
+    },
+    {
+      "case": "green",
+      "split": "known",
+      "before": "fail",
+      "after": "pass"
+    }
+  ]
+}

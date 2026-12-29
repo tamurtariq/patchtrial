@@ -1,0 +1,10 @@
+diff --git a/examples/demo/server.js b/examples/demo/server.js
+--- a/examples/demo/server.js
++++ b/examples/demo/server.js
+@@ -8,5 +8,5 @@
+ } else {
+   require('node:http').createServer((req, res) => res.end('Hello from ProcBox\n'))
+-    .listen(43173, '127.0.0.1');
++    .listen(Number(process.env.PORT || 43173), '127.0.0.1');
+   setTimeout(() => process.exit(0), 60000);
+ }

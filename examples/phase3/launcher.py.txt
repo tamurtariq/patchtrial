@@ -1,0 +1,101 @@
+"""Opt-in, single-session Windows pilot. A candidate is never executed here."""
+import argparse
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import time
+
+from replay import BASE, HERE, SCOPE, git, require, run, snapshot
+
+CLIENTS = ("codex", "claude", "opencode")
+MODEL = "openai/gpt-6-sol"
+TASKS = {
+    "procbox": "The detached demo always listens on port 43173. Honor a valid numeric PORT "
+               "environment variable instead when supplied, preserving default 43173 and loopback.",
+    "failrecall": "The compressor passes through failing Jest logs. For reports with a FAIL "
+                  "suite line and a Tests: N failed summary, remove PASS suite lines only. "
+                  "Preserve diagnostics, unknown formats, keep protections and the size guard.",
+}
+
+
+def command(client, path, prompt, env):
+    if client == "codex":
+        return ["codex", "exec", "--ephemeral", "--no-read-memories", "--no-subagents",
+                "--sandbox", "workspace-write", "--json", "--effort", "low", prompt]
+    if client == "claude":
+        return ["claude", "-p", prompt, "--no-session-persistence", "--strict-mcp-config",
+                "--output-format", "json", "--permission-mode", "dontAsk", "--max-budget-usd",
+                "0.75", "--tools", "Read,Edit", "--allowedTools", f"Read(./{path})", f"Edit(./{path})"]
+    env["OPENCODE_CONFIG_CONTENT"] = json.dumps({"permissions": [
+        dict(action="*", resource="*", effect="deny"),
+        dict(action="read", resource=path, effect="allow"),
+        dict(action="edit", resource=path, effect="allow")]})
+    return [env.get("OPENCODE_BIN_PATH", "opencode.exe"), "run", "--standalone",
+            "--format", "json", "--model", MODEL, prompt]
+
+
+def observe(client, data):
+    info = dict(completed=False, usage={}, model=MODEL if client == "opencode" else None)
+    for line in data.splitlines():
+        if not line.strip():
+            continue
+        e = json.loads(line)
+        kind = e.get("type")
+        require(kind not in ("error", "turn.failed"), "client error event")
+        if client == "codex" and kind == "turn.completed":
+            info.update(completed=True, usage=e.get("usage", {}))
+        if client == "codex" and kind == "item.completed":
+            item = e.get("item", {})
+            if item.get("type") == "file_change":
+                info["file_change"] = item.get("status")
+            if "sandbox" in str(item.get("message", "")).lower():
+                info["sandbox_diagnostic"] = True
+        if client == "claude" and kind == "result":
+            info.update(completed=not e.get("is_error") and e.get("subtype") == "success",
+                        model=next(iter(e.get("modelUsage", {})), None),
+                        usage={k: v for k, v in e.get("usage", {}).items() if k.endswith("_tokens")},
+                        denials=len(e.get("permission_denials", [])))
+        if client == "opencode" and kind == "step_finish":
+            part = e["part"]
+            info["completed"] = part.get("reason") == "stop"
+            tokens = part.get("tokens", {})
+            for key, count in {**tokens, **tokens.get("cache", {})}.items():
+                if type(count) is int:
+                    info["usage"][key] = info["usage"].get(key, 0) + count
+    return info
+
+
+def interrupt(child):
+    """Stop only this launch and its descendants. Never look up a client by name."""
+    if child.poll() is None:
+        try:
+            subprocess.run(["taskkill.exe", "/PID", str(child.pid), "/T", "/F"],
+                           capture_output=True, timeout=10, check=True)
+        finally:
+            if child.poll() is None:
+                child.kill()
+            child.wait(timeout=5)
+
+
+def invoke(root, argv, env, receipt):
+    start = time.monotonic()
+    with subprocess.Popen(argv, cwd=root, env=env, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE) as child:
+        try:
+            output, stderr = child.communicate(timeout=120)
+        except (subprocess.TimeoutExpired, KeyboardInterrupt):
+            interrupt(child)
+            raise
+        finally:
+            receipt.update(seconds=round(time.monotonic() - start, 2), exit=child.poll())
+    if child.returncode:
+        receipt["usage_error"] = any(k in stderr.lower() for k in
+                                     (b"usage:", b"unknown option", b"unexpected argument"))
+        raise RuntimeError("client exited unsuccessfully")
+    return output
+
+

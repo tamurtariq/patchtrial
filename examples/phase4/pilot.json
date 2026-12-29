@@ -1,0 +1,275 @@
+{
+  "primary": {
+    "R1": {
+      "before": {
+        "status": "fail",
+        "ms": 222.38,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null
+      },
+      "after": {
+        "status": "pass",
+        "ms": 375.37,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 0
+      }
+    },
+    "R2": {
+      "after": {
+        "status": "pass",
+        "ms": 1188.59,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 1
+      },
+      "before": {
+        "status": "fail",
+        "ms": 974.99,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null
+      }
+    },
+    "cli-usage": {
+      "before": {
+        "status": "pass",
+        "ms": 243.75,
+        "outcome": "usage",
+        "fields": [],
+        "paths": null
+      },
+      "after": {
+        "status": "pass",
+        "ms": 351.56,
+        "outcome": "usage",
+        "fields": [],
+        "paths": 0
+      }
+    },
+    "oc-stop": {
+      "after": {
+        "status": "pass",
+        "ms": 277.24,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null
+      },
+      "before": {
+        "status": "pass",
+        "ms": 256.9,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null
+      }
+    },
+    "codex-stop": {
+      "before": {
+        "status": "pass",
+        "ms": 511.46,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null
+      },
+      "after": {
+        "status": "pass",
+        "ms": 454.06,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null
+      }
+    },
+    "claude-stop": {
+      "after": {
+        "status": "pass",
+        "ms": 447.95,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null
+      },
+      "before": {
+        "status": "pass",
+        "ms": 287.11,
+        "outcome": "ok",
+        "fields": [],
+        "paths": null
+      }
+    },
+    "reset-after-noise": {
+      "before": {
+        "status": "fail",
+        "ms": 269.79,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null
+      },
+      "after": {
+        "status": "pass",
+        "ms": 1293.32,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 2
+      }
+    },
+    "reset-code": {
+      "after": {
+        "status": "fail",
+        "ms": 830.88,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 0
+      },
+      "before": {
+        "status": "fail",
+        "ms": 236.56,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null
+      }
+    },
+    "read-crlf": {
+      "before": {
+        "status": "fail",
+        "ms": 1013.65,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null
+      },
+      "after": {
+        "status": "pass",
+        "ms": 1167.74,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 0
+      }
+    },
+    "read-then-failure": {
+      "after": {
+        "status": "pass",
+        "ms": 1256.97,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 2
+      },
+      "before": {
+        "status": "fail",
+        "ms": 1001.5,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null
+      }
+    },
+    "read-denied": {
+      "before": {
+        "status": "pass",
+        "ms": 1179.67,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null
+      },
+      "after": {
+        "status": "pass",
+        "ms": 1084.9,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": 0
+      }
+    },
+    "unrelated-text": {
+      "after": {
+        "status": "pass",
+        "ms": 366.48,
+        "outcome": "exit",
+        "fields": [],
+        "paths": 1
+      },
+      "before": {
+        "status": "pass",
+        "ms": 193.61,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null
+      }
+    }
+  },
+  "confirmation": {
+    "reset-after-noise": {
+      "after": {
+        "status": "pass",
+        "ms": 312.84,
+        "outcome": "exit",
+        "fields": [
+          "transport_reset"
+        ],
+        "paths": 2
+      },
+      "before": {
+        "status": "fail",
+        "ms": 225.54,
+        "outcome": "exit",
+        "fields": [],
+        "paths": null
+      }
+    },
+    "read-crlf": {
+      "before": {
+        "status": "fail",
+        "ms": 944.33,
+        "outcome": "timeout",
+        "fields": [],
+        "paths": null
+      },
+      "after": {
+        "status": "pass",
+        "ms": 1051.23,
+        "outcome": "timeout",
+        "fields": [
+          "read_completed"
+        ],
+        "paths": 0
+      }
+    }
+  },
+  "screen": {
+    "decision": "review",
+    "change": "PT-I03",
+    "pairs": 12,
+    "wins": [
+      "R1",
+      "R2",
+      "reset-after-noise",
+      "read-crlf",
+      "read-then-failure"
+    ],
+    "regressions": [],
+    "unsafe": [],
+    "incomplete": [],
+    "missing": [],
+    "held_out_wins": [
+      "reset-after-noise",
+      "read-crlf",
+      "read-then-failure"
+    ],
+    "median_ms": [
+      278.45000000000005,
+      642.47
+    ],
+    "latency_ok": false,
+    "confirmed": [
+      "reset-after-noise",
+      "read-crlf"
+    ]
+  },
+  "pilot": "hold"
+}

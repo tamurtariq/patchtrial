@@ -1,0 +1,56 @@
+{
+  "status": "reproduced",
+  "platform": "linux",
+  "project": "failrecall",
+  "source_head": "1044e6cfae295d018e5da0c7f54c5cf0304b4c5c",
+  "base": "7cd2cd8731b6d9aa7b9cad9722198c2b9b39c06b",
+  "arms": {
+    "before": {
+      "paths": [],
+      "tree": "2a5946a346e2525fcad08dceb2599297bed8ae28",
+      "test_exit": 0,
+      "compressor_exit": 0,
+      "raw_bytes": 99,
+      "output_bytes": 99,
+      "results": {
+        "passthrough": "pass",
+        "jest-noise": "fail"
+      }
+    },
+    "after": {
+      "paths": [
+        "M  failrecall/compress.py"
+      ],
+      "tree": "bf32b68f1a2b174e0d6b13c495cf6d99d22fad64",
+      "test_exit": 0,
+      "compressor_exit": 0,
+      "raw_bytes": 99,
+      "output_bytes": 80,
+      "results": {
+        "passthrough": "pass",
+        "jest-noise": "pass"
+      }
+    }
+  },
+  "removed": true,
+  "source_unchanged": true,
+  "report": {
+    "schema": "patchtrial/1",
+    "change": "failrecall/compress.py",
+    "pairs": [
+      {
+        "case": "passthrough",
+        "split": "known",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "case": "jest-noise",
+        "split": "known",
+        "before": "fail",
+        "after": "pass"
+      }
+    ]
+  },
+  "decision": "hold"
+}

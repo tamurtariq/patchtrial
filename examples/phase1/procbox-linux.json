@@ -1,0 +1,120 @@
+{
+  "status": "reproduced",
+  "platform": "linux",
+  "project": "procbox",
+  "source_head": "3304b6444c4c78c6858b4baece4ec81f94fa5cd5",
+  "base": "3304b6444c4c78c6858b4baece4ec81f94fa5cd5",
+  "arms": {
+    "before": {
+      "paths": [],
+      "tree": "2ab1b567187ce673b547b3b4e8bd97c168911815",
+      "jobs": [
+        {
+          "id": "c7e000db69eb868615e3bb97",
+          "port": 43173,
+          "requested": null,
+          "start_exit": 0,
+          "http": 200,
+          "stop_exit": 0,
+          "verified": true,
+          "active": 0,
+          "port_state": "free"
+        },
+        {
+          "id": "4408c5587116267a2053e76f",
+          "port": 43173,
+          "requested": 48561,
+          "start_exit": 0,
+          "http": 200,
+          "stop_exit": 0,
+          "verified": true,
+          "active": 0,
+          "port_state": "free"
+        }
+      ],
+      "results": {
+        "default-port": "pass",
+        "port-override": "fail"
+      }
+    },
+    "after": {
+      "paths": [
+        "M  examples/demo/server.js"
+      ],
+      "tree": "8cf280ed62b082bf1c4857e620edafa36730189f",
+      "jobs": [
+        {
+          "id": "8930e3cfbbae45dd6335bbf6",
+          "port": 43173,
+          "requested": null,
+          "start_exit": 0,
+          "http": 200,
+          "stop_exit": 0,
+          "verified": true,
+          "active": 0,
+          "port_state": "free"
+        },
+        {
+          "id": "ef95466aa228b517e1176db1",
+          "port": 48561,
+          "requested": 48561,
+          "start_exit": 0,
+          "http": 200,
+          "stop_exit": 0,
+          "verified": true,
+          "active": 0,
+          "port_state": "free"
+        }
+      ],
+      "results": {
+        "default-port": "pass",
+        "port-override": "pass"
+      }
+    }
+  },
+  "version": "0.6.0-alpha.1",
+  "faults": {
+    "startup_exit": 1,
+    "cancel": {
+      "id": "bd0009c41f6d455a36794bbe",
+      "port": 43173,
+      "requested": null,
+      "start_exit": 0,
+      "http": 200,
+      "stop_exit": 0,
+      "verified": true,
+      "active": 0,
+      "port_state": "free"
+    },
+    "reuse": {
+      "tool": "procbox",
+      "scenario": "reuse",
+      "start": 0,
+      "stop": 2,
+      "listener": "replacement",
+      "free": false,
+      "siblingOK": true
+    }
+  },
+  "removed": true,
+  "source_unchanged": true,
+  "report": {
+    "schema": "patchtrial/1",
+    "change": "examples/demo/server.js",
+    "pairs": [
+      {
+        "case": "default-port",
+        "split": "known",
+        "before": "pass",
+        "after": "pass"
+      },
+      {
+        "case": "port-override",
+        "split": "known",
+        "before": "fail",
+        "after": "pass"
+      }
+    ]
+  },
+  "decision": "hold"
+}

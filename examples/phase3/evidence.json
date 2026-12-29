@@ -1,0 +1,125 @@
+{
+  "id": "PT-I03",
+  "baseline": "94a0ce039424f453cfdf23833c95be0709ee9ca3",
+  "worker_skill": "9876359f8173738627378d05b9a9f85fec55c447",
+  "limits": {
+    "diagnostic_sessions": 2,
+    "seconds_each": 120,
+    "automatic_retries": 0,
+    "retro": 1,
+    "improve": 1,
+    "candidates": 1
+  },
+  "codex_rechecks": [
+    {
+      "client": "codex",
+      "project": "procbox",
+      "status": "blocked",
+      "version": "codex-cli 0.180.0",
+      "cwd": "disposable repository root",
+      "base": "3304b6444c4c78c6858b4baece4ec81f94fa5cd5",
+      "allowed": "examples/demo/server.js",
+      "stderr_types": [
+        "sandbox",
+        "unavailable"
+      ],
+      "seconds": 20.11,
+      "exit": 0,
+      "completed": true,
+      "usage": {
+        "input_tokens": 30507,
+        "cached_input_tokens": 25608,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 254,
+        "reasoning_output_tokens": 0
+      },
+      "model": null,
+      "sandbox_diagnostic": true,
+      "file_change": "failed",
+      "changed_paths": 0,
+      "scope_ok": false,
+      "error": "no edit",
+      "source_unchanged": true
+    },
+    {
+      "client": "codex",
+      "project": "failrecall",
+      "status": "blocked",
+      "version": "codex-cli 0.180.0",
+      "cwd": "disposable repository root",
+      "base": "7cd2cd8731b6d9aa7b9cad9722198c2b9b39c06b",
+      "allowed": "failrecall/compress.py",
+      "stderr_types": [
+        "sandbox",
+        "unavailable"
+      ],
+      "seconds": 24.28,
+      "exit": 0,
+      "completed": true,
+      "usage": {
+        "input_tokens": 31138,
+        "cached_input_tokens": 25911,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 275,
+        "reasoning_output_tokens": 0
+      },
+      "model": null,
+      "sandbox_diagnostic": true,
+      "file_change": "failed",
+      "changed_paths": 0,
+      "scope_ok": false,
+      "error": "no edit",
+      "source_unchanged": true
+    }
+  ],
+  "offline_sandbox_check": {
+    "exit": 1,
+    "command_ran": false,
+    "diagnostic": "App runtime provisioning service is unavailable. Helper fallback refused."
+  },
+  "opencode_failrecall": {
+    "source": "Phase 2 local session metadata matched by disposable directory and UTC window",
+    "elapsed_from_session_start_ms": [
+      {
+        "at": 8114,
+        "event": "read completed"
+      },
+      {
+        "at": 85303,
+        "event": "provider.transport error, connection reset during HTTP 200 response"
+      },
+      {
+        "at": 110454,
+        "event": "last observed assistant update, retry metadata includes attempt 6 and network connection error"
+      }
+    ],
+    "recorded_patch": false,
+    "recorded_stop": false,
+    "launcher_timeout_seconds": 120.16,
+    "configuration_401_also_seen_on_success": true
+  },
+  "control": {
+    "project": "procbox",
+    "patch": "opencode-procbox.patch",
+    "status": "reproduced",
+    "tree": "29c61685d03af89006436d3bb92891cab478299a",
+    "source_unchanged": true,
+    "cleanup": true
+  },
+  "experiment": {
+    "before": {
+      "R1": "fail",
+      "R2": "fail",
+      "control": "pass"
+    },
+    "after": {
+      "R1": "pass",
+      "R2": "pass",
+      "control": "pass"
+    },
+    "decision": "hold",
+    "missing": [
+      "held-out win"
+    ]
+  }
+}

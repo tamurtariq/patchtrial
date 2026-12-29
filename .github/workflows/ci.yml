@@ -1,0 +1,33 @@
+name: Test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 6
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: windows-latest
+            python: "3.14"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B -m unittest -v
+      - run: python -m pip install --no-deps .
+      - name: Check the installed demo
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          patchtrial --version
+          status=0
+          patchtrial demo > result.json || status=$?
+          test "$status" = 1
+          grep -q '"decision": "hold"' result.json

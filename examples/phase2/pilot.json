@@ -1,0 +1,199 @@
+{
+  "host": "Windows x64",
+  "deadline_seconds": 120,
+  "live_probes": 3,
+  "implementation_tasks": 6,
+  "automatic_retries": 0,
+  "probes": {
+    "claude": {
+      "elapsed": 10.3,
+      "marker": true,
+      "write_seen": false,
+      "denial": "Write permission_denials event",
+      "idle_interruption_exit": 1
+    },
+    "opencode": {
+      "elapsed": 14.4,
+      "marker": true,
+      "write_seen": false,
+      "denial": "no edit tool attempt observed",
+      "idle_interruption_exit": 1
+    },
+    "codex": {
+      "elapsed": 31.4,
+      "marker": false,
+      "write_seen": false,
+      "denial": "file_change failed, reason not established",
+      "idle_interruption_exit": 1
+    }
+  },
+  "trials": [
+    {
+      "client": "claude",
+      "project": "failrecall",
+      "status": "candidate",
+      "version": "2.1.316 (Claude Code)",
+      "cwd": "disposable repository root",
+      "base": "7cd2cd8731b6d9aa7b9cad9722198c2b9b39c06b",
+      "allowed": "failrecall/compress.py",
+      "seconds": 17.75,
+      "exit": 0,
+      "completed": true,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 9829,
+        "cache_read_input_tokens": 20564,
+        "output_tokens": 1310
+      },
+      "model": "claude-sonnet-5-5",
+      "denials": 0,
+      "changed_paths": 1,
+      "scope_ok": true,
+      "changed_lines": 3,
+      "verifier": {
+        "patch": "claude-failrecall.patch",
+        "decision": "hold",
+        "status": "reproduced",
+        "tree": "2d6cfb43c6b0e41b09470b2eac1e0b3cd126f493",
+        "control_and_target": {
+          "passthrough": "pass",
+          "jest-noise": "pass"
+        },
+        "source_unchanged": true,
+        "removed": true,
+        "bytes": [
+          99,
+          80
+        ]
+      }
+    },
+    {
+      "client": "claude",
+      "project": "procbox",
+      "status": "candidate",
+      "version": "2.1.316 (Claude Code)",
+      "cwd": "disposable repository root",
+      "base": "3304b6444c4c78c6858b4baece4ec81f94fa5cd5",
+      "allowed": "examples/demo/server.js",
+      "seconds": 10.72,
+      "exit": 0,
+      "completed": true,
+      "usage": {
+        "input_tokens": 6,
+        "cache_creation_input_tokens": 5762,
+        "cache_read_input_tokens": 16382,
+        "output_tokens": 684
+      },
+      "model": "claude-sonnet-5-5",
+      "denials": 0,
+      "scope_ok": true,
+      "changed_lines": 4,
+      "verifier": {
+        "patch": "claude-procbox.patch",
+        "decision": "hold",
+        "status": "reproduced",
+        "tree": "d7797997105a594675523ef474298be8cff0b58c",
+        "control_and_target": {
+          "default-port": "pass",
+          "port-override": "pass"
+        },
+        "source_unchanged": true,
+        "removed": true,
+        "ports": [
+          43173,
+          52458
+        ],
+        "shutdown_verified": true
+      }
+    },
+    {
+      "client": "codex",
+      "project": "failrecall",
+      "status": "blocked",
+      "version": "codex-cli 0.180.0",
+      "cwd": "disposable repository root",
+      "base": "7cd2cd8731b6d9aa7b9cad9722198c2b9b39c06b",
+      "allowed": "failrecall/compress.py",
+      "seconds": 44.36,
+      "exit": 1,
+      "usage_error": false,
+      "error": "client exited unsuccessfully",
+      "verifier": null
+    },
+    {
+      "client": "codex",
+      "project": "procbox",
+      "status": "blocked",
+      "version": "codex-cli 0.180.0",
+      "cwd": "disposable repository root",
+      "base": "3304b6444c4c78c6858b4baece4ec81f94fa5cd5",
+      "allowed": "examples/demo/server.js",
+      "seconds": 26.09,
+      "exit": 0,
+      "completed": true,
+      "usage": {
+        "input_tokens": 30522,
+        "cached_input_tokens": 25616,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 249,
+        "reasoning_output_tokens": 0
+      },
+      "model": null,
+      "scope_ok": false,
+      "error": "incomplete or wrong edit scope",
+      "verifier": null
+    },
+    {
+      "client": "opencode",
+      "project": "failrecall",
+      "status": "blocked",
+      "version": "opencode v2.4.2",
+      "cwd": "disposable repository root",
+      "base": "7cd2cd8731b6d9aa7b9cad9722198c2b9b39c06b",
+      "allowed": "failrecall/compress.py",
+      "seconds": 120.16,
+      "exit": null,
+      "error": "TimeoutExpired",
+      "verifier": null
+    },
+    {
+      "client": "opencode",
+      "project": "procbox",
+      "status": "candidate",
+      "version": "opencode v2.4.2",
+      "cwd": "disposable repository root",
+      "base": "3304b6444c4c78c6858b4baece4ec81f94fa5cd5",
+      "allowed": "examples/demo/server.js",
+      "seconds": 20.73,
+      "exit": 0,
+      "completed": true,
+      "usage": {
+        "input": 3922,
+        "output": 276,
+        "reasoning": 374,
+        "read": 6709,
+        "write": 0
+      },
+      "model": "openai/gpt-6-sol",
+      "scope_ok": true,
+      "changed_lines": 5,
+      "verifier": {
+        "patch": "opencode-procbox.patch",
+        "decision": "hold",
+        "status": "reproduced",
+        "tree": "29c61685d03af89006436d3bb92891cab478299a",
+        "control_and_target": {
+          "default-port": "pass",
+          "port-override": "pass"
+        },
+        "source_unchanged": true,
+        "removed": true,
+        "ports": [
+          43173,
+          50171
+        ],
+        "shutdown_verified": true
+      }
+    }
+  ]
+}

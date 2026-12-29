@@ -1,0 +1,44 @@
+--- a/native.py
++++ b/native.py
+@@ -1,5 +1,6 @@
+ """Opt-in, single-session Windows pilot. A candidate is never executed here."""
+ import argparse
++from contextlib import suppress
+ import json
+ import os
+ from pathlib import Path
+@@ -81,6 +82,20 @@
+             child.wait(timeout=5)
+ 
+ 
++def failure(root, data, receipt):
++    for line in (data or b"").splitlines():
++        try:
++            e = json.loads(line)
++            if e.get("type") == "turn.failed" and "connection reset" in e["error"]["message"].lower():
++                receipt["transport_reset"] = True
++            if e.get("type") == "tool_use" and e["part"]["tool"] == "read" and e["part"]["state"]["status"] == "completed":
++                receipt["read_completed"] = True
++        except (ValueError, KeyError, TypeError, AttributeError):
++            continue
++    with suppress(OSError, RuntimeError, ValueError, subprocess.SubprocessError):
++        receipt["changed_paths"] = len(git(root, "status", "--porcelain", "--ignored", "-uall").splitlines())
++
++
+ def invoke(root, argv, env, receipt):
+     start = time.monotonic()
+     with subprocess.Popen(argv, cwd=root, env=env, stdin=subprocess.DEVNULL,
+@@ -89,10 +104,13 @@
+             output, stderr = child.communicate(timeout=120)
+         except (subprocess.TimeoutExpired, KeyboardInterrupt):
+             interrupt(child)
++            with suppress(OSError, ValueError, subprocess.SubprocessError):
++                failure(root, child.communicate(timeout=2)[0], receipt)
+             raise
+         finally:
+             receipt.update(seconds=round(time.monotonic() - start, 2), exit=child.poll())
+     if child.returncode:
++        failure(root, output, receipt)
+         receipt["usage_error"] = any(k in stderr.lower() for k in
+                                      (b"usage:", b"unknown option", b"unexpected argument"))
+         raise RuntimeError("client exited unsuccessfully")

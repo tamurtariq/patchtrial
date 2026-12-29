@@ -1,0 +1,15 @@
+diff --git a/examples/demo/server.js b/examples/demo/server.js
+index c62e6fe..50ca67d 100644
+--- a/examples/demo/server.js
++++ b/examples/demo/server.js
+@@ -6,7 +6,9 @@ if (process.argv[2] !== 'worker') {
+   });
+   worker.unref();
+ } else {
++  const envPort = Number(process.env.PORT);
++  const port = Number.isInteger(envPort) && envPort > 0 && envPort < 65536 ? envPort : 43173;
+   require('node:http').createServer((req, res) => res.end('Hello from ProcBox\n'))
+-    .listen(43173, '127.0.0.1');
++    .listen(port, '127.0.0.1');
+   setTimeout(() => process.exit(0), 60000);
+ }

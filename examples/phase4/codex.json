@@ -1,0 +1,85 @@
+[
+  {
+    "client": "codex",
+    "project": "procbox",
+    "status": "candidate",
+    "sandbox": "mxc",
+    "version": "codex-cli 0.180.0",
+    "cwd": "disposable repository root",
+    "base": "3304b6444c4c78c6858b4baece4ec81f94fa5cd5",
+    "allowed": "examples/demo/server.js",
+    "seconds": 27.08,
+    "exit": 0,
+    "completed": true,
+    "usage": {
+      "input_tokens": 30524,
+      "cached_input_tokens": 25624,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 250,
+      "reasoning_output_tokens": 0
+    },
+    "model": null,
+    "sandbox_diagnostic": true,
+    "file_change": "completed",
+    "changed_paths": 1,
+    "scope_ok": true,
+    "changed_lines": 4,
+    "verifier": {
+      "tree": "c470fa9ccf6a44dd0f58ed606c8357456c4530fe",
+      "patch": "codex-procbox.patch",
+      "control_and_target": {
+        "default-port": "pass",
+        "port-override": "pass"
+      },
+      "source_unchanged": true,
+      "removed": true,
+      "decision": "hold",
+      "ports": [
+        43173,
+        52029
+      ],
+      "verified_shutdown": true
+    }
+  },
+  {
+    "client": "codex",
+    "project": "failrecall",
+    "status": "candidate",
+    "sandbox": "mxc",
+    "version": "codex-cli 0.180.0",
+    "cwd": "disposable repository root",
+    "base": "7cd2cd8731b6d9aa7b9cad9722198c2b9b39c06b",
+    "allowed": "failrecall/compress.py",
+    "seconds": 27.62,
+    "exit": 0,
+    "completed": true,
+    "usage": {
+      "input_tokens": 31213,
+      "cached_input_tokens": 25953,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 342,
+      "reasoning_output_tokens": 0
+    },
+    "model": null,
+    "sandbox_diagnostic": true,
+    "file_change": "completed",
+    "changed_paths": 1,
+    "scope_ok": true,
+    "changed_lines": 8,
+    "verifier": {
+      "tree": "640a33a2db7c21c97b70ef2788993be0f249da00",
+      "patch": "codex-failrecall.patch",
+      "control_and_target": {
+        "passthrough": "pass",
+        "jest-noise": "pass"
+      },
+      "source_unchanged": true,
+      "removed": true,
+      "decision": "hold",
+      "bytes": [
+        99,
+        80
+      ]
+    }
+  }
+]

@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "patchtrial"
+dynamic = ["version"]
+description = "Compare paired coding-agent results against trusted checks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+classifiers = ["Development Status :: 3 - Alpha"]
+
+[project.urls]
+Repository = "https://github.com/tamurtariq/patchtrial"
+Issues = "https://github.com/tamurtariq/patchtrial/issues"
+"Alpha feedback" = "https://github.com/tamurtariq/patchtrial/issues/new?template=alpha-feedback.md"
+
+[project.scripts]
+patchtrial = "patchtrial.__main__:main"
+
+[tool.hatch.version]
+path = "patchtrial/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["patchtrial"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"examples/observed.json" = "patchtrial/examples/observed.json"
+"examples/port.patch" = "patchtrial/examples/port.patch"
+"skills/patchtrial-work/SKILL.md" = "patchtrial/skills/patchtrial-work/SKILL.md"
+
+[tool.hatch.build.targets.sdist]
+include = ["/patchtrial", "/*.py", "/docs", "/skills", "/examples", "/LICENSE", "/README.md", "/pyproject.toml", "/AGENTS.md", "/.gitattributes"]
